@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق Winter Menu</title>
+    
+    <!-- إعدادات PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Winter App">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#d116b2">
+    
+    <!-- الأيقونات -->
+    <link rel="apple-touch-icon" sizes="180x180" href="https://cdn-icons-png.flaticon.com/512/2972/2972543.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://cdn-icons-png.flaticon.com/512/2972/2972543.png">
+    
+    <!-- ملف Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0a2a 0%, #1a1a4a 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            direction: rtl;
+        }
+        
+        .install-prompt {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .install-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #d116b2, #00bfff);
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        h1 {
+            margin: 20px 0;
+            background: linear-gradient(45deg, #d116b2, #00bfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .steps {
+            margin: 30px 0;
+            text-align: right;
+        }
+        
+        .step {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .step-number {
+            background: #d116b2;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .install-btn {
+            background: linear-gradient(45deg, #d116b2, #00bfff);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: transform 0.3s;
+        }
+        
+        .install-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .screenshot {
+            width: 250px;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="install-prompt">
+        <div class="install-icon">❄️</div>
+        <h1>تطبيق Winter Menu</h1>
+        <p>ثبّت هذا التطبيق على شاشتك الرئيسية للوصول السريع</p>
+        
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>افتح هذه الصفحة في متصفح Safari</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>انقر على زر المشاركة <span style="color: #d116b2;">⎋</span></div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>اختر "إضافة إلى الشاشة الرئيسية"</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>أضف التطبيق وانقر على الأيقونة للفتح</div>
+            </div>
+        </div>
+        
+        <button class="install-btn" onclick="showInstallGuide()">📱 كيفية التثبيت</button>
+        
+        <div style="margin-top: 30px;">
+            <p style="color: rgba(255,255,255,0.7); font-size: 14px;">
+                ✅ يعمل بدون إنترنت<br>
+                ✅ تشغيل كامل الشاشة<br>
+                ✅ سريع ومحمول<br>
+                ✅ تحديثات تلقائية
+            </p>
+        </div>
+    </div>
+    
+    <!-- نموذج المحاكاة -->
+    <div style="margin-top: 30px; text-align: center;">
+        <p style="color: #00bfff; margin-bottom: 10px;">📱 شاشة iPhone محاكاة</p>
+        <div style="background: #111; border-radius: 30px; padding: 20px 10px; display: inline-block; position: relative;">
+            <!-- Notch -->
+            <div style="width: 150px; height: 25px; background: #000; border-radius: 0 0 20px 20px; position: absolute; top: 0; left: 50%; transform: translateX(-50%);"></div>
+            
+            <!-- Screen Content -->
+            <div style="width: 300px; height: 600px; background: #222; border-radius: 25px; overflow: hidden; position: relative;">
+                <!-- App Icons -->
+                <div style="padding: 20px;">
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 50px;">
+                        <div style="width: 60px; height: 60px; background: #444; border-radius: 15px;"></div>
+                        <div style="width: 60px; height: 60px; background: #444; border-radius: 15px;"></div>
+                        <div style="width: 60px; height: 60px; background: #d116b2; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 24px;">❄️</div>
+                        <div style="width: 60px; height: 60px; background: #444; border-radius: 15px;"></div>
+                    </div>
+                    <div style="margin-top: 20px; text-align: center; color: white;">
+                        <p style="font-size: 12px;">Winter Menu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ملف Manifest للPWA -->
+    <script>
+        // إنشاء ملف Manifest ديناميكيًا
+        const manifest = {
+            "name": "Winter Menu",
+            "short_name": "WinterApp",
+            "description": "تطبيق Winter Menu للتحكم في الألعاب",
+            "start_url": "./",
+            "display": "standalone",
+            "background_color": "#0a0a2a",
+            "theme_color": "#d116b2",
+            "icons": [
+                {
+                    "src": "https://cdn-icons-png.flaticon.com/512/2972/2972543.png",
+                    "sizes": "192x192",
+                    "type": "image/png",
+                    "purpose": "any maskable"
+                },
+                {
+                    "src": "https://cdn-icons-png.flaticon.com/512/2972/2972543.png",
+                    "sizes": "512x512",
+                    "type": "image/png"
+                }
+            ]
+        };
+        
+        // عرض دليل التثبيت
+        function showInstallGuide() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+            
+            if (isIOS && isSafari) {
+                alert('🎯 خطوات التثبيت على iPhone:\n\n1. افتح هذه الصفحة في Safari\n2. انقر على زر المشاركة ⎋\n3. اختر "إضافة إلى الشاشة الرئيسية"\n4. أضف اسم التطبيق وانقر "إضافة"\n\n✅ سيكون التطبيق جاهزًا للاستخدام!');
+            } else {
+                alert('📱 لجهازك:\n\n1. افتح القائمة ☰ أو ⋮\n2. اختر "تثبيت التطبيق" أو "Add to Home Screen"\n3. اتبع التعليمات\n\n✅ تم بنجاح!');
+            }
+        }
+        
+        // اكتشاف التثبيت التلقائي
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            showInstallGuide();
+        });
+        
+        // إظهار زر التثبيت على iOS
+        if (window.navigator.standalone) {
+            document.querySelector('.install-btn').style.display = 'none';
+            alert('✅ التطبيق مثبت بالفعل!');
+        }
+        
+        // إضافة حدث عند تحميل الصفحة
+        window.onload = function() {
+            setTimeout(() => {
+                showInstallGuide();
+            }, 2000);
+        };
+    </script>
+    
+    <!-- محاكاة الشاشة -->
+    <div style="margin: 40px 0; text-align: center;">
+        <h3 style="color: #00bfff; margin-bottom: 15px;">🎬 شاهد كيف تثبّت:</h3>
+        <div style="display: inline-flex; gap: 15px; overflow-x: auto; max-width: 100%; padding: 10px;">
+            <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; min-width: 200px;">
+                <div style="background: #333; width: 60px; height: 60px; border-radius: 15px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 24px;">1️⃣</div>
+                <p>افتح في Safari</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; min-width: 200px;">
+                <div style="background: #333; width: 60px; height: 60px; border-radius: 15px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 24px;">2️⃣</div>
+                <p>انقر على ⎋</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; min-width: 200px;">
+                <div style="background: #333; width: 60px; height: 60px; border-radius: 15px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 24px;">3️⃣</div>
+                <p>إضافة للشاشة</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; min-width: 200px;">
+                <div style="background: #333; width: 60px; height: 60px; border-radius: 15px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 24px;">4️⃣</div>
+                <p>تم التثبيت! ✅</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- المعلومات الإضافية -->
+    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 15px; margin-top: 30px; text-align: center; max-width: 500px;">
+        <h3 style="color: #d116b2; margin-bottom: 15px;">ℹ️ معلومات التطبيق</h3>
+        <p style="color: rgba(255,255,255,0.8); line-height: 1.6;">
+            <strong>الحجم:</strong> أقل من 1MB<br>
+            <strong>المتطلبات:</strong> iOS 12 أو أحدث<br>
+            <strong>الوظائف:</strong> يعمل كتطبيق أصلي<br>
+            <strong>التحديث:</strong> تلقائي عند فتحه<br>
+            <strong>التخزين:</strong> لا يستخدم مساحة كبيرة
+        </p>
+        <p style="margin-top: 15px; color: #00bfff;">
+            ⚡ سرعة فائقة • 🔒 آمن • 📱 محمول
+        </p>
+    </div>
+    
+</body>
+</html>
